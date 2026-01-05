@@ -1,0 +1,58 @@
+﻿@using BlazorAdminDashboard.Models
+@if (IsOpen)
+{
+    <div class="modal-backdrop fade show"></div>
+
+    <div class="modal show d-block">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5>@(Model.Id == 0 ? "Add User" : "Edit User")</h5>
+                </div>
+
+                <div class="modal-body">
+                    <input class="form-control mb-2" placeholder="Name" @bind="Model.Name" />
+                    <input class="form-control mb-2" placeholder="Email" @bind="Model.Email" />
+
+                    <select class="form-control" @bind="Model.Role">
+                        <option>Admin</option>
+                        <option>User</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" @onclick="Close">Cancel</button>
+                    <button class="btn btn-success" @onclick="Save">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public EventCallback<UserDto> OnSave { get; set; }
+
+    bool IsOpen;
+    UserDto Model = new();
+
+    public void Open(UserDto user)
+    {
+        Model = new UserDto
+        {
+            Id = user.Id,
+            Name = user.Name,
+            Email = user.Email,
+            Role = user.Role,
+            IsActive = user.IsActive
+        };
+        IsOpen = true;
+    }
+
+    void Close() => IsOpen = false;
+
+    async Task Save()
+    {
+        await OnSave.InvokeAsync(Model);
+        Close();
+    }
+}

@@ -1,0 +1,46 @@
+﻿@if (IsOpen)
+{
+    <div class="modal-backdrop fade show"></div>
+
+    <div class="modal show d-block">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6>@Title</h6>
+                </div>
+
+                <div class="modal-body">
+                    <p>@Message</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" @onclick="Close">Cancel</button>
+                    <button class="btn btn-danger" @onclick="Confirm">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public EventCallback OnConfirm { get; set; }
+
+    bool IsOpen;
+    string Title;
+    string Message;
+
+    public void Open(string title, string message)
+    {
+        Title = title;
+        Message = message;
+        IsOpen = true;
+    }
+
+    void Close() => IsOpen = false;
+
+    async Task Confirm()
+    {
+        await OnConfirm.InvokeAsync();
+        Close();
+    }
+}

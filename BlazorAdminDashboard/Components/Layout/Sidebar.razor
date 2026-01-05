@@ -1,0 +1,44 @@
+﻿@using BlazorAdminDashboard.Models
+@using BlazorAdminDashboard.Services
+@inject AuthState Auth
+@inject SidebarState sidebarState
+
+<nav class="sidebar @(sidebarState.IsCollapsed ? "collapsed" : "")">
+    <div class="sidebar-header">
+        <span class="logo">Admin</span>
+        <button class="btn btn-sm btn-light" @onclick="sidebarState.Toggle">☰</button>
+    </div>
+
+    <ul class="menu">
+        @foreach (var item in MenuItems)
+        {
+            if (item.Roles.Contains(Auth.Role))
+            {
+                <li>
+                    <NavLink href="@item.Url" class="nav-link">
+                        <span class="icon">@item.Icon</span>
+                        @if (!sidebarState.IsCollapsed)
+                        {
+                            <span class="text">@item.Title</span>
+                        }
+                    </NavLink>
+                </li>
+            }
+        }
+    </ul>
+</nav>
+
+@code {
+    List<MenuItem> MenuItems = new()
+    {
+        new() { Title = "Dashboard", Url = "/", Icon = "📊", Roles = new[] { "Admin", "User" } },
+        new() { Title = "Users", Url = "/users", Icon = "👤", Roles = new[] { "Admin" } },
+        new() { Title = "Roles", Url = "/roles", Icon = "🔐", Roles = new[] { "Admin" } },
+        new() { Title = "Reports", Url = "/reports", Icon = "📄", Roles = new[] { "Admin", "User" } }
+    };
+
+    protected override void OnInitialized()
+    {
+        sidebarState.OnChange += StateHasChanged;
+    }
+}

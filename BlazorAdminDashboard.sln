@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlazorAdminDashboard", "BlazorAdminDashboard\BlazorAdminDashboard.csproj", "{EE0E8CB3-6D2E-483E-88D9-5AF28C9D026A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EE0E8CB3-6D2E-483E-88D9-5AF28C9D026A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EE0E8CB3-6D2E-483E-88D9-5AF28C9D026A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EE0E8CB3-6D2E-483E-88D9-5AF28C9D026A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EE0E8CB3-6D2E-483E-88D9-5AF28C9D026A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7C7B753B-F237-46C4-A885-EF99963BF827}
+	EndGlobalSection
+EndGlobal

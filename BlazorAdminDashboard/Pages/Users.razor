@@ -1,0 +1,78 @@
+﻿@page "/users"
+@using BlazorAdminDashboard.Components.Shared
+@using BlazorAdminDashboard.Models
+@using BlazorAdminDashboard.Services
+@inject DashboardState State
+@inject ToastService ToastService
+
+<PageHeader Title="Users" Subtitle="Manage system users" />
+
+<button class="btn btn-primary mb-2" @onclick="AddNew">+ Add User</button>
+
+<input class="form-control mb-2" placeholder="Search..." @bind="searchText" />
+
+<DataGrid Items="FilteredUsers" Columns="Headers">
+    <RowTemplate Context="u">
+        @{
+            var user = u as UserDto;
+        }
+        <td>@user.Name</td>
+        <td>@user.Email</td>
+        <td>@user.Role</td>
+        <td>
+            <button class="btn btn-sm btn-warning" @onclick="() => Edit(user)">Edit</button>
+            <button class="btn btn-sm btn-danger" @onclick="() => ConfirmDelete(user.Id)">Delete</button>
+        </td>
+    </RowTemplate>
+</DataGrid>
+
+<UserModal @ref="userModal" OnSave="OnSave" />
+<ConfirmDialog @ref="confirmDialog" OnConfirm="Delete" />
+
+@code {
+    UserModal userModal;
+    ConfirmDialog confirmDialog;
+    int deleteId;
+    string searchText = "";
+
+    List<string> Headers = new() { "Name", "Email", "Role" };
+
+    List<UserDto> FilteredUsers =>
+        State.Users
+            .Where(u => u.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+    protected override void OnInitialized()
+    {
+        State.OnChange += StateHasChanged;
+    }
+
+    void AddNew() => userModal.Open(new UserDto());
+    void Edit(UserDto user) => userModal.Open(user);
+
+    void OnSave(UserDto user)
+    {
+        if (user.Id == 0)
+        {
+            State.AddUser(user);
+            ToastService.ShowSuccess("User added");
+        }
+        else
+        {
+            State.UpdateUser(user);
+            ToastService.ShowInfo("User updated");
+        }
+    }
+
+    void ConfirmDelete(int id)
+    {
+        deleteId = id;
+        confirmDialog.Open("Delete User", "Are you sure?");
+    }
+
+    void Delete()
+    {
+        State.DeleteUser(deleteId);
+        ToastService.ShowError("User deleted");
+    }
+}

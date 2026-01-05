@@ -1,0 +1,16 @@
+﻿@using BlazorAdminDashboard.Services
+@inject AuthState Auth
+
+@if (Roles.Contains(Auth.Role))
+{
+    @ChildContent
+}
+else
+{
+    <p class="text-danger">Access Denied</p>
+}
+
+@code {
+    [Parameter] public string[] Roles { get; set; }
+    [Parameter] public RenderFragment ChildContent { get; set; }
+}

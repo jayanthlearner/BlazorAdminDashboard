@@ -1,0 +1,13 @@
+﻿<div class="col-md-4 mb-3">
+    <div class="card stat-card">
+        <div class="card-body">
+            <h6>@Title</h6>
+            <h3>@Value</h3>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; }
+    [Parameter] public string Value { get; set; }
+}

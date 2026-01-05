@@ -1,0 +1,15 @@
+﻿@using BlazorAdminDashboard.Services
+@inject ThemeService Theme
+
+<div class="topbar">
+    <span class="title">Admin Dashboard</span>
+
+    <div class="actions">
+        <button class="btn btn-sm btn-outline-primary" @onclick="Theme.Toggle">
+            Toggle Theme
+        </button>
+        <button class="btn btn-sm btn-outline-danger ms-2">
+            Logout
+        </button>
+    </div>
+</div>

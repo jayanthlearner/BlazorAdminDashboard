@@ -1,0 +1,266 @@
+/* =========================
+   Global Styles
+========================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================
+   Layout
+========================= */
+.app-container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-body {
+    flex: 1;
+    overflow-y: auto;
+    background-color: #f9fafb;
+}
+
+/* =========================
+   Sidebar
+========================= */
+.sidebar {
+    width: 220px;
+    background-color: #1f2937;
+    color: #ffffff;
+    transition: width 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+    .sidebar.collapsed {
+        width: 60px;
+    }
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-bottom: 1px solid #374151;
+}
+
+.sidebar .logo {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.sidebar .menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .sidebar .menu li {
+        margin: 2px 0;
+    }
+
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    color: #e5e7eb;
+}
+
+    .sidebar .nav-link:hover {
+        background-color: #374151;
+        color: #ffffff;
+    }
+
+    .sidebar .nav-link.active {
+        background-color: #2563eb;
+        color: #ffffff;
+    }
+
+.sidebar .icon {
+    width: 20px;
+    text-align: center;
+}
+
+/* =========================
+   Top Bar
+========================= */
+.topbar {
+    height: 56px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+}
+
+    .topbar .title {
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .topbar .actions button {
+        margin-left: 8px;
+    }
+
+/* =========================
+   Footer
+========================= */
+footer {
+    background-color: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    font-size: 13px;
+}
+
+/* =========================
+   Cards
+========================= */
+.card {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h6 {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.stat-card h3 {
+    margin: 0;
+    font-weight: bold;
+}
+
+/* =========================
+   Tables
+========================= */
+.table {
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+    .table th {
+        background-color: #f3f4f6;
+        font-weight: 600;
+    }
+
+    .table td,
+    .table th {
+        vertical-align: middle;
+    }
+
+/* =========================
+   Buttons
+========================= */
+.btn {
+    border-radius: 6px;
+}
+
+.btn-sm {
+    padding: 4px 8px;
+    font-size: 13px;
+}
+
+/* =========================
+   Modals
+========================= */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1040;
+}
+
+.modal {
+    z-index: 1050;
+}
+
+/* =========================
+   Toasts
+========================= */
+.toast-container {
+    z-index: 2000;
+}
+
+.toast {
+    min-width: 240px;
+    border-radius: 6px;
+}
+
+/* =========================
+   Forms
+========================= */
+.form-control {
+    border-radius: 6px;
+}
+
+/* =========================
+   Dark Theme
+========================= */
+.dark body {
+    background-color: #111827;
+    color: #f9fafb;
+}
+
+.dark .page-body {
+    background-color: #111827;
+}
+
+.dark .topbar,
+.dark footer {
+    background-color: #1f2937;
+    color: #f9fafb;
+    border-color: #374151;
+}
+
+.dark .sidebar {
+    background-color: #020617;
+}
+
+.dark .card,
+.dark .table {
+    background-color: #1f2937;
+    color: #f9fafb;
+}
+
+    .dark .table th {
+        background-color: #020617;
+    }
+
+.dark .nav-link {
+    color: #e5e7eb;
+}
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        z-index: 1100;
+        height: 100vh;
+    }
+
+    .main-content {
+        margin-left: 60px;
+    }
+}

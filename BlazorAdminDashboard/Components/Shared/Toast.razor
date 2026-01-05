@@ -1,0 +1,32 @@
+﻿@using BlazorAdminDashboard.Services
+@inject ToastService ToastService
+
+<div class="toast-container position-fixed top-0 end-0 p-3">
+    @foreach (var toast in Toasts)
+    {
+        <div class="toast show text-bg-@toast.Type mb-2">
+            <div class="toast-body">@toast.Message</div>
+        </div>
+    }
+</div>
+
+@code {
+    List<(string Type, string Message)> Toasts = new();
+
+    protected override void OnInitialized()
+    {
+        ToastService.OnShow += ShowToast;
+    }
+
+    void ShowToast(string type, string message)
+    {
+        Toasts.Add((type, message));
+        StateHasChanged();
+
+        _ = Task.Delay(3000).ContinueWith(_ =>
+        {
+            Toasts.RemoveAt(0);
+            InvokeAsync(StateHasChanged);
+        });
+    }
+}
